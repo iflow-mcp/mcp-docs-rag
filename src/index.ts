@@ -200,7 +200,7 @@ export async function loadDocument(documentId: string): Promise<VectorStoreIndex
   
   // グローバル設定に埋め込みモデルとLLMを設定（これをグローバルに保持）
   Settings.embedModel = geminiEmbed;
-  Settings.llm = gemini;
+  Settings.llm = gemini as any;
   
   // Create storage context
   const storageContext = await storageContextFromDefaults({
@@ -483,7 +483,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       });
       
       // グローバル設定に設定
-      Settings.llm = gemini;
+      Settings.llm = gemini as any;
       
       // クエリエンジンの作成
       const queryEngine = index.asQueryEngine();
